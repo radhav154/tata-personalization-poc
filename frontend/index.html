@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Tata Demo</title></head>
+<body>
+  <script src="tracking.js"></script>
+
+  <!-- Consent banner -->
+  <div id="consent" style="position:fixed;bottom:0;background:#fff;padding:10px;z-index:9999;">
+    <span>We use cookies to personalize your experience. Accept tracking?</span>
+    <button id="accept">Accept</button>
+    <button id="deny">Deny</button>
+  </div>
+
+  <script>
+    document.getElementById('accept').onclick = () => {
+      TataTracker.setConsent(true);
+      TataTracker.init();
+      document.getElementById('consent').style.display='none';
+    };
+    document.getElementById('deny').onclick = () => {
+      TataTracker.setConsent(false);
+      document.getElementById('consent').style.display='none';
+    };
+  </script>
+
+  <!-- Some sample elements to interact with -->
+  <h1>Welcome to Tata Motors Demo</h1>
+  <p><a href="#" data-track="view_variant" id="variant-safari">View Safari variant</a></p>
+  <p><button data-track="open_configurator" id="config">Open Configurator</button></p>
+</body>
+</html>

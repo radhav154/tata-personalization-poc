@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  backend:
+    build: ./
+    command: uvicorn backend.app.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app/backend
+  mockcrm:
+    image: python:3.11-slim
+    command: bash -c "pip install fastapi uvicorn && python - <<'PY'
+from fastapi import FastAPI, Request
+app=FastAPI()
+@app.post('/webhook/lead')
+async def lead(r:Request):
+    print(await r.json())
+    return {'ok':True}
+import uvicorn; uvicorn.run(app, host='0.0.0.0', port=9000)
+PY"
+    ports:
+      - "9000:9000"

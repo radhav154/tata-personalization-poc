@@ -1,0 +1,27 @@
+- id: price_time
+  condition:
+    event_name: page_view
+    url_contains: price
+    min_seconds: 30
+  action:
+    cta: show_emi_calculator
+    send_to_crm: false
+
+- id: configurator
+  condition:
+    event_name: element_click
+    track: open_configurator
+  action:
+    cta: download_custom_brochure
+    send_to_crm: false
+
+- id: exit_variant
+  condition:
+    event_name: exit_intent
+    url_contains: variant
+  action:
+    cta: test_drive_offer
+    send_to_crm: true
+    lead_payload:
+      source: website_exit_intent
+      reason: variant_exit
